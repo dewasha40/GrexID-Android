@@ -41,6 +41,11 @@ Do not share your API key or store it in this repository. The app contacts GrexI
 
 The bilingual source and build guide is available in [español](docs/ESTRUCTURA-Y-COMPILACION.md) and [English](docs/SOURCE-AND-BUILD.en.md). See [SIGNING.md](SIGNING.md) for release signing.
 
+## User guides
+
+- [Manual ilustrado en español (PDF)](docs/manual-usuario-es.pdf)
+- [Illustrated user guide in English (PDF)](docs/user-guide-en.pdf)
+
 ## License
 
 This repository does not include an open-source license. Publishing the source does not grant permission to reuse, modify or redistribute the app. GrexID names, logos and trademarks belong to their respective owners.

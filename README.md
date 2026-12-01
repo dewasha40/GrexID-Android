@@ -41,6 +41,11 @@ No compartas tu clave API ni la guardes en el repositorio. La aplicación consul
 
 La guía bilingüe de estructura y compilación está en [español](docs/ESTRUCTURA-Y-COMPILACION.md) y [English](docs/SOURCE-AND-BUILD.en.md). La guía de firma de publicación está en [SIGNING.md](SIGNING.md).
 
+## Manuales de usuario
+
+- [Manual ilustrado en español (PDF)](docs/manual-usuario-es.pdf)
+- [Illustrated user guide in English (PDF)](docs/user-guide-en.pdf)
+
 ## Licencia
 
 Este repositorio no incluye una licencia de código abierto. La publicación del código no concede permiso para reutilizar, modificar o redistribuir la aplicación. Los nombres, logotipos y marcas de GrexID pertenecen a sus titulares.
