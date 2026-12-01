@@ -1,38 +1,45 @@
 # GrexID Security Explorer para Android (archivada)
 
-> **Estado: discontinuada.** Esta aplicación Android se conserva aquí como referencia y ya no recibe mejoras ni correcciones.
+**Estado: discontinuada.** Se conserva como referencia; ya no recibe mejoras ni correcciones.
 
-Cliente Android nativo de consulta para GrexID, desarrollado con Kotlin y Jetpack Compose. Consulta directamente la API oficial por HTTPS y muestra los recursos disponibles para la clave API configurada.
+Aplicación Android nativa de consulta para GrexID, creada con Kotlin y Jetpack Compose. Solo lectura: no modifica Active Directory ni ejecuta remediaciones.
 
-## Funciones
+## Descargar e instalar
 
-- Resumen de seguridad, alertas, directorio, rutas de ataque, soluciones y cumplimiento.
-- Interfaz en español e inglés, tema claro y oscuro, y escenarios de demostración en modo TEST.
-- Caché local para consultar información previamente descargada sin conexión.
-- Clave API protegida con Android Keystore; no está incluida en el código ni en la aplicación.
-- Consultas de solo lectura: la aplicación no modifica Active Directory ni ejecuta remediaciones.
+Descarga la APK publicada desde [Versiones](https://github.com/dewasha40/GrexID-Android/releases/tag/android-v1.0) y ábrela en tu dispositivo Android. Puede que Android te pida permitir la instalación desde esa fuente.
 
-## Requisitos
+## Compilar una APK de prueba
 
-- Android Studio compatible con Android Gradle Plugin 9.4.1.
-- Android SDK 37 y JDK 25 (el wrapper de Gradle configura la versión del daemon del proyecto).
-- Acceso a GrexID y una clave API personal activa para consultar datos reales.
+Necesitas Android Studio, Android SDK 37 y JDK 25. Abre la carpeta del proyecto en Android Studio y deja que termine la sincronización. En Windows, abre PowerShell en esa carpeta y ejecuta:
 
-## Compilar
+```powershell
+.\gradlew.bat assembleDebug
+```
 
-1. Clona este repositorio y ábrelo en Android Studio.
-2. Instala los componentes del SDK que solicite el IDE y espera a que termine la sincronización de Gradle.
-3. Para generar una APK de depuración, ejecuta `gradlew.bat assembleDebug` en Windows o `./gradlew assembleDebug` en macOS/Linux.
-4. La APK de depuración se genera en `app/build/outputs/apk/debug/`.
-5. Instala la APK en un dispositivo de pruebas y configura tu clave API desde **Ajustes**.
+La APK se crea en `app/build/outputs/apk/debug/app-debug.apk`. Para probarla, pulsa **Run** en Android Studio con un dispositivo conectado o un emulador abierto.
 
-Para generar una APK de publicación firmada, prepara una clave de distribución local y sigue [la guía de firma](SIGNING.md). Después ejecuta `gradlew.bat assembleRelease` en Windows o `./gradlew assembleRelease` en macOS/Linux. La APK se genera en `app/build/outputs/apk/release/`.
+En macOS o Linux, ejecuta `./gradlew assembleDebug` desde la carpeta del proyecto.
 
-La APK de depuración sirve para pruebas y no debe tratarse como una versión de producción. No subas el almacén de claves ni `keystore.properties` a GitHub.
+## Primer uso
 
-## Datos y privacidad
+1. Abre **Ajustes** y selecciona **Español** o **English** (el valor inicial es español).
+2. Para explorar sin conectar con GrexID, activa **Modo de pruebas**. Los datos TEST son ficticios y están separados de los reales.
+3. Para datos reales, configura tu clave API personal en **Ajustes**. Se guarda cifrada en el dispositivo con Android Keystore.
+4. Vuelve a **Inicio** y pulsa **Actualizar datos**.
 
-La clave API debe introducirla cada persona usuaria en su propio dispositivo. No la guardes en el repositorio, capturas, incidencias ni archivos compartidos. La aplicación realiza consultas HTTPS a `portal.grexid.eu`; los permisos efectivos dependen de GrexID.
+No compartas tu clave API ni la guardes en el repositorio. La aplicación consulta GrexID por HTTPS; los datos disponibles dependen de los permisos de esa clave. Parte de la información descargada puede quedar en una copia local para consultas posteriores.
+
+## Qué incluye
+
+- **Inicio:** resumen, alertas y cumplimiento.
+- **Directorio:** búsqueda de usuarios y grupos, indicadores y detalles disponibles.
+- **Grafo:** consulta de rutas entre dos objetos.
+- **Soluciones:** recomendaciones recibidas desde GrexID; revisa su detalle antes de decidir cambios.
+- **Ajustes:** clave API, idioma, tema, colores y modo de pruebas.
+
+## Código fuente
+
+La guía bilingüe de estructura y compilación está en [español](docs/ESTRUCTURA-Y-COMPILACION.md) y [English](docs/SOURCE-AND-BUILD.en.md). La guía de firma de publicación está en [SIGNING.md](SIGNING.md).
 
 ## Licencia
 
