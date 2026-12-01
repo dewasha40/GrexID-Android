@@ -26,7 +26,9 @@ Cliente Android nativo de consulta para GrexID, desarrollado con Kotlin y Jetpac
 4. La APK de depuración se genera en `app/build/outputs/apk/debug/`.
 5. Instala la APK en un dispositivo de pruebas y configura tu clave API desde **Ajustes**.
 
-No se publica una APK firmada para distribución. La APK de depuración sirve para pruebas y no debe tratarse como una versión de producción.
+Para generar una APK de publicación firmada, prepara una clave de distribución local y sigue [la guía de firma](SIGNING.md). Después ejecuta `gradlew.bat assembleRelease` en Windows o `./gradlew assembleRelease` en macOS/Linux. La APK se genera en `app/build/outputs/apk/release/`.
+
+La APK de depuración sirve para pruebas y no debe tratarse como una versión de producción. No subas el almacén de claves ni `keystore.properties` a GitHub.
 
 ## Datos y privacidad
 
